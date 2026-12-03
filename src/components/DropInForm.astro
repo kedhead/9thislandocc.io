@@ -1,0 +1,105 @@
+---
+/**
+ * ImuaTrak drop-in form, embedded as an iframe.
+ *
+ * The form itself is served and processed by ImuaTrak, so submissions land
+ * in the club's ImuaTrak app — nothing is stored on this site. ImuaTrak
+ * posts its rendered height back to us so the iframe can grow with the form
+ * instead of scrolling inside a fixed box.
+ */
+import { IMUATRAK_DROPIN } from '../lib/imuatrak';
+
+interface Props {
+  src?: string;
+  title?: string;
+  /** Height before ImuaTrak reports its own, and the floor afterwards. */
+  minHeight?: number;
+}
+
+const {
+  src = IMUATRAK_DROPIN,
+  title = 'Drop in for a practice',
+  minHeight = 900,
+} = Astro.props;
+
+// Only messages from the form's own origin are honoured.
+const allowedOrigin = new URL(src).origin;
+---
+
+<script is:inline>
+  /* Registered before the iframe below, so a height posted the moment the
+     form loads is never missed. Plain JS: inline scripts aren't compiled. */
+  (function () {
+    if (window.__imuatrakDropin) return;
+    window.__imuatrakDropin = true;
+
+    var MIN_HEIGHT = 200; /* guards against a collapsed frame */
+    var MAX_HEIGHT = 20000; /* a taller form than this is a bad message */
+
+    window.addEventListener('message', function (event) {
+      var data = event.data;
+      if (!data || data.source !== 'imuatrak') return;
+
+      var frames = document.querySelectorAll('[data-dropin] .dropin-frame');
+      for (var i = 0; i < frames.length; i++) {
+        var frame = frames[i];
+        var root = frame.parentElement;
+        /* Three gates: right origin, right window, right shape. */
+        if (!root || event.origin !== root.getAttribute('data-origin')) continue;
+        if (event.source !== frame.contentWindow) continue;
+
+        if (data.type === 'imuatrak:height') {
+          var height = Number(data.height);
+          if (!isFinite(height) || height <= 0) continue;
+          frame.style.minHeight = '0';
+          frame.style.height = Math.min(Math.max(height, MIN_HEIGHT), MAX_HEIGHT) + 'px';
+        }
+        if (data.type === 'imuatrak:scrollTop') {
+          frame.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  })();
+</script>
+
+<div class="dropin" data-dropin data-origin={allowedOrigin} data-min-height={String(minHeight)}>
+  <iframe
+    class="dropin-frame"
+    src={src}
+    title={title}
+    loading="lazy"
+    style={`width: 100%; min-height: ${minHeight}px; border: 0;`}
+  ></iframe>
+
+  <p class="dropin-fallback">
+    Form not loading?
+    <a href={src} target="_blank" rel="noopener noreferrer">Open it in a new tab →</a>
+  </p>
+</div>
+
+<style is:global>
+  .dropin {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+  }
+  .dropin-frame {
+    display: block;
+    width: 100%;
+    border: 0;
+  }
+  .dropin-fallback {
+    font-family: var(--ff-sans);
+    font-size: 13px;
+    color: var(--text-light);
+    text-align: center;
+    margin: 0;
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+  }
+  .dropin-fallback a {
+    color: var(--teal);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .dropin-fallback a:hover { text-decoration: underline; }
+</style>

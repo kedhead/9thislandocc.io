@@ -286,6 +286,26 @@ collections:
               - {label: "Button Text", name: "ctaText", widget: "string"}
               - {label: "Button Link", name: "ctaLink", widget: "string"}
 
+      - label: "Drop-In Page"
+        name: "dropin"
+        file: "public/data/dropin.json"
+        fields:
+          - label: "Hero"
+            name: "hero"
+            widget: "object"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Tagline", name: "tagline", widget: "string"}
+          - {label: "Intro", name: "intro", widget: "text"}
+          - {label: "Notes Heading", name: "notesTitle", widget: "string"}
+          - label: "Before You Come"
+            name: "notes"
+            widget: "list"
+            field: {label: "Note", name: "note", widget: "string"}
+          - {label: "Form Heading", name: "formTitle", widget: "string"}
+          - {label: "Form Note", name: "formNote", widget: "text"}
+          - {label: "Form URL (leave blank for the club default)", name: "embedUrl", widget: "string", required: false}
+
       - label: "Programs Page"
         name: "programs"
         file: "public/data/programs.json"

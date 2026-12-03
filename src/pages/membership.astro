@@ -61,9 +61,14 @@ const tiers = membershipData.tiers.map((t, i) => {
         <p style="font-family: var(--ff-sans); font-size: 15px; color: var(--text-mid); line-height: 1.8; margin: 0 0 16px;">
           {joining.visitorNote}
         </p>
-        <a href={joining.smartwaiverUrl} target="_blank" rel="noopener noreferrer" style="font-family: var(--ff-sans); font-size: 14px; font-weight: 600; color: var(--teal); text-decoration: none; border-bottom: 1px solid var(--border);">
-          Complete the SCORA SmartWaiver →
-        </a>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center;">
+          <a href={joining.smartwaiverUrl} target="_blank" rel="noopener noreferrer" style="font-family: var(--ff-sans); font-size: 14px; font-weight: 600; color: var(--teal); text-decoration: none; border-bottom: 1px solid var(--border);">
+            Complete the SCORA SmartWaiver →
+          </a>
+          <a href="/drop-in" style="font-family: var(--ff-sans); font-size: 14px; font-weight: 600; color: var(--lava); text-decoration: none; border-bottom: 1px solid var(--border);">
+            Sign up for a drop-in practice →
+          </a>
+        </div>
       </div>
 
       <!-- Required steps -->

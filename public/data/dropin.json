@@ -1,0 +1,17 @@
+{
+  "hero": {
+    "heading": "Drop In for a Practice",
+    "tagline": "Visiting paddlers are welcome on the water"
+  },
+  "intro": "New to the club or just passing through Las Vegas? Come paddle with us. Fill in the form below and we’ll see you at the beach — no experience necessary, and we have canoes and paddles for you to use.",
+  "notesTitle": "Before You Come",
+  "notes": [
+    "Complete the SCORA SmartWaiver before your first paddle — every paddler on the water needs one.",
+    "You can paddle with the club up to three times before joining as a member.",
+    "Bring water, sun protection, and clothes you don’t mind getting wet. We expect paddlers to be able to swim; if you can’t, you must wear a PFD.",
+    "Arrive early enough to help rig the canoe and meet the crew."
+  ],
+  "formTitle": "Reserve Your Spot",
+  "formNote": "Submitting this form sends your drop-in straight to our coaches in the ImuaTrak app.",
+  "embedUrl": ""
+}
