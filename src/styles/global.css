@@ -106,12 +106,20 @@ button {
   }
 }
 
-@media (min-width: 860px) {
+/* Nine links plus the buttons need ~1100px; below that the ☰ menu takes over */
+@media (min-width: 1100px) {
   .desktop-nav { display: flex !important; }
   .mobile-menu-btn { display: none !important; }
 }
 
-@media (max-width: 859px) {
+.desktop-nav .nav-link,
+.desktop-nav > a { white-space: nowrap; }
+
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .desktop-nav .nav-link { padding: 6px 8px !important; }
+}
+
+@media (max-width: 1099px) {
   .desktop-nav { display: none !important; }
   .mobile-menu-btn { display: flex !important; }
 }
